@@ -1,0 +1,30 @@
+{
+    "name": "yilmazmurad/clienthints",
+    "description": "HTTP Client Hints (RFC 8942) toolkit for PHP 8.3+: parse Sec-CH-UA*/device/network/preference hints, emit Accept-CH, Critical-CH, Permissions-Policy delegation and automatic Vary via a PSR-15 middleware.",
+    "type": "library",
+    "license": "MIT",
+    "keywords": ["client-hints", "rfc8942", "accept-ch", "critical-ch", "user-agent-client-hints", "sec-ch-ua", "psr-15", "psr-7", "middleware", "http"],
+    "authors": [{"name": "Murat Yılmaz", "homepage": "https://github.com/yilmazmurad"}],
+    "require": {
+        "php": "^8.3",
+        "psr/http-message": "^1.1 || ^2.0",
+        "psr/http-server-handler": "^1.0",
+        "psr/http-server-middleware": "^1.0"
+    },
+    "require-dev": {
+        "nyholm/psr7": "^1.8",
+        "phpstan/phpstan": "^2.1",
+        "phpstan/phpstan-phpunit": "^2.0",
+        "phpstan/phpstan-strict-rules": "^2.0",
+        "phpunit/phpunit": "^11.5 || ^12.0"
+    },
+    "autoload": {"psr-4": {"YilmazMurad\\ClientHints\\": "src/"}},
+    "autoload-dev": {"psr-4": {"YilmazMurad\\ClientHints\\Tests\\": "tests/"}},
+    "scripts": {
+        "test": "phpunit",
+        "analyse": "phpstan analyse --memory-limit=1G",
+        "check": ["@analyse", "@test"]
+    },
+    "config": {"sort-packages": true, "allow-plugins": {"phpstan/extension-installer": false}},
+    "minimum-stability": "stable"
+}
